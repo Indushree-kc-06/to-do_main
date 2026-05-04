@@ -1,0 +1,27 @@
+<!-- templates/base.html (or your specific template) -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django Tailwind</title>
+    <link rel="stylesheet" href="{% static 'css/output.css' %}">
+</head>
+<body class="bg-gray-50 min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+    <h1 class="text-3xl font-bold text-blue-600">Tailwind 4 works!</h1>
+    <!-- Place this where you want messages to appear (usually at the top of the content) -->
+    {% if messages %}
+        <div class="space-y-4 mb-6">
+            {% for message in messages %}
+                <div class="p-4 rounded-md shadow-sm border 
+                    {% if message.tags == 'success' %} bg-green-50 text-green-800 border-green-200
+                    {% elif message.tags == 'error' %} bg-red-50 text-red-800 border-red-200
+                    {% else %} bg-blue-50 text-blue-800 border-blue-200 {% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</body>
+</html>
